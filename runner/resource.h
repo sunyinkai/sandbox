@@ -1,27 +1,27 @@
 #ifndef SANDBOX_RESOURCE
 #define SANDBOX_RESOURCE
 #include "include/list.h"
-//ÏµÍ³×ÊÔ´ÏŞÖÆÅäÖÃ
+//ç³»ç»Ÿèµ„æºé™åˆ¶é…ç½®
 struct ResourceConfig
 {
-    int time;       //µ¥Î»ms,ÕâÀïÊÇCPUÊ±¼ä
-    long memory;    //µ¥Î»Bytes
-    long disk;      //µ¥Î»Bytes
-    char *language; //ÓïÑÔ
+    int time;       //å•ä½ms,è¿™é‡Œæ˜¯CPUæ—¶é—´
+    long memory;    //å•ä½Bytes
+    long disk;      //å•ä½Bytes
+    char *language; //è¯­è¨€
 };
 extern struct ResourceConfig resouceConfig;
 
-//ÎÄ¼şÏà¹ØĞÅÏ¢
+//æ–‡ä»¶ç›¸å…³ä¿¡æ¯
 struct FileInfo
 {
-    char *sourceFileName;     //Ô´ÎÄ¼şÃû³Æ
-    char *path;               //ÎÄ¼şËùÔÚÄ¿Â¼
-    char *sysInputFileName;   //ÊäÈëÎÄ¼şÃû³Æ input.txt
-    char *sysOutputFileName;  //ÎÊÌâ´ğ°¸ÎÄ¼ş
-    char *usrOutputFileName;  //Êä³öÎÄ¼şÃû³Æ¡¡output.txt
-    char *exeFileName;        //´ıÖ´ĞĞÎÄ¼şÃû³Æ a.out
-    char *resultJsonFileName; //½á¹ûÉú³ÉµÄjsonÃû×Ö
-    char *specialJudgeExe;    //ÌØÅĞ³ÌĞò
+    char *sourceFileName;     //æºæ–‡ä»¶åç§°
+    char *path;               //æ–‡ä»¶æ‰€åœ¨ç›®å½•
+    char *sysInputFileName;   //è¾“å…¥æ–‡ä»¶åç§° input.txt
+    char *sysOutputFileName;  //é—®é¢˜ç­”æ¡ˆæ–‡ä»¶
+    char *usrOutputFileName;  //è¾“å‡ºæ–‡ä»¶åç§°ã€€output.txt
+    char *exeFileName;        //å¾…æ‰§è¡Œæ–‡ä»¶åç§° a.out
+    char *resultJsonFileName; //ç»“æœç”Ÿæˆçš„jsonåå­—
+    char *specialJudgeExe;    //ç‰¹åˆ¤ç¨‹åº
 };
 extern struct FileInfo fileInfo;
 
@@ -37,8 +37,8 @@ struct ConfigNode
     int needCompile;
     char *compileArgs;
     char *runArgs;
-    char *syscallMode;             //Ä£Ê½
-    struct DataItem *syscallItems; //ÏµÍ³µ÷ÓÃlist
+    char *syscallMode;             //æ¨¡å¼
+    struct DataItem *syscallItems; //ç³»ç»Ÿè°ƒç”¨list
 };
 extern struct ConfigNode configNode;
 int LoadConfig(struct ConfigNode *, char *);

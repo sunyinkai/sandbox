@@ -2,7 +2,7 @@
 #define SANDBOX_FSM
 
 #include <stdio.h>
-//º¯Êıµ÷ÓÃÁ´´úÂë
+//å‡½æ•°è°ƒç”¨é“¾ä»£ç 
 typedef void* (*FuncPointer)(const void*);
 
 struct FuncPointerNode{
@@ -10,47 +10,47 @@ struct FuncPointerNode{
     struct FuncPointerNode* next;
 };
 
-//½«º¯Êı¼ÓÈëµ÷ÓÃÁ´ÖĞ
+//å°†å‡½æ•°åŠ å…¥è°ƒç”¨é“¾ä¸­
 extern int AddFuncToList(struct FuncPointerNode **fpn,FuncPointer func);
 
-//ÔËĞĞµ÷ÓÃÁ´
+//è¿è¡Œè°ƒç”¨é“¾
 extern void FuncListRun(struct FuncPointerNode *fpn,const void*param);
 
-//Ïú»Ùµ÷ÓÃÁ´
+//é”€æ¯è°ƒç”¨é“¾
 extern void DestroyFuncList(struct FuncPointerNode*fpn);
 
-//×´Ì¬»ú²¿·ÖµÄ´úÂë
+//çŠ¶æ€æœºéƒ¨åˆ†çš„ä»£ç 
 struct FSMEdge
 {
-    int curState; //ÏÖÌ¬
-    int event; //ÊÂ¼ş
-    int nextState; //´ÎÌ¬
-    void (*fun)(const void*); //Ö´ĞĞµÄ¶¯×÷
+    int curState; //ç°æ€
+    int event; //äº‹ä»¶
+    int nextState; //æ¬¡æ€
+    void (*fun)(const void*); //æ‰§è¡Œçš„åŠ¨ä½œ
 };
 
-//×´Ì¬
+//çŠ¶æ€
 enum RunnerState
 {
-    OnBootstrap, //Æô¶¯
-    OnCompiler,  //±àÒë
-    OnRunner,    //¸¸½ø³Ì
-    OnExecutor,  //×Ó½ø³Ì
-    OnChecker,   //±È¶Ô½á¹û
-    OnExit,     //ÍË³ö
+    OnBootstrap, //å¯åŠ¨
+    OnCompiler,  //ç¼–è¯‘
+    OnRunner,    //çˆ¶è¿›ç¨‹
+    OnExecutor,  //å­è¿›ç¨‹
+    OnChecker,   //æ¯”å¯¹ç»“æœ
+    OnExit,     //é€€å‡º
 };
 
-//ÊÂ¼ş
+//äº‹ä»¶
 enum Event
 {
-    CondNeedCompile = 0,   //ÊÂ¼ş:ĞèÒª±àÒë
-    CondNoNeedCompile,     //ÊÂ¼ş:²»ĞèÒª±àÒë
-    CondCompileFinish,     //ÊÂ¼ş:±àÒëÍê³É
-    CondRunnerIsChild,     //ÊÂ¼ş:ÊÇ×Ó½ø³Ì
-    CondResultNeedCompare, //ÊÂ¼ş:ĞèÒª±È½ÏÊä³ö
-    CondProgramNeedToExit, //ÊÂ¼ş:½ø³ÌĞèÒªÍË³ö
+    CondNeedCompile = 0,   //äº‹ä»¶:éœ€è¦ç¼–è¯‘
+    CondNoNeedCompile,     //äº‹ä»¶:ä¸éœ€è¦ç¼–è¯‘
+    CondCompileFinish,     //äº‹ä»¶:ç¼–è¯‘å®Œæˆ
+    CondRunnerIsChild,     //äº‹ä»¶:æ˜¯å­è¿›ç¨‹
+    CondResultNeedCompare, //äº‹ä»¶:éœ€è¦æ¯”è¾ƒè¾“å‡º
+    CondProgramNeedToExit, //äº‹ä»¶:è¿›ç¨‹éœ€è¦é€€å‡º
 };
 
-//¶¯×÷
+//åŠ¨ä½œ
 extern void BootStrapLogic(const void*);
 extern void CompilerLogic(const void*);
 extern void RunnerLogic(const void*);
@@ -58,10 +58,10 @@ extern void ExecutorLogic(const void*);
 extern void CheckerLoigc(const void*);
 extern void ExitLogic(const void*);
 
-//×´Ì¬×ªÒÆ±í
+//çŠ¶æ€è½¬ç§»è¡¨
 extern struct FSMEdge transferTable[];
 
-//È«¾Ö±äÁ¿:×´Ì¬»ú
+//å…¨å±€å˜é‡:çŠ¶æ€æœº
 struct FSM
 {
     int curState;
@@ -71,13 +71,13 @@ struct FSM
 
 extern struct FSM fsm;
 
-//×¢²á×´Ì¬×ªÒÆ±í
+//æ³¨å†ŒçŠ¶æ€è½¬ç§»è¡¨
 extern void FSMRegister(struct FSM *pFSM, struct FSMEdge *pTable);
 
-//×´Ì¬Ç¨ÒÆ
+//çŠ¶æ€è¿ç§»
 extern void FSMTransfer(struct FSM *pFSM, enum RunnerState state);
 
-//ÊÂ¼ş´¦Àí
+//äº‹ä»¶å¤„ç†
 extern void FSMEventHandler(struct FSM *pFSM, enum Event event, void *params);
 
 #endif

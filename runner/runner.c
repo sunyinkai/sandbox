@@ -25,7 +25,7 @@ extern struct FileInfo fileInfo;
 extern int UNIQ_LOG_ID;
 static int child_pid;
 
-//ÉèÖÃ³É¹¦·µ»Ø0,·ñÔò·µ»Ø-1
+//è®¾ç½®æˆåŠŸè¿”å›0,å¦åˆ™è¿”å›-1
 static int setProgressLimit(int resource, int val)
 {
     struct rlimit limit;
@@ -34,7 +34,7 @@ static int setProgressLimit(int resource, int val)
     return retCode;
 }
 
-//³¬Ê±É±ËÀ³ÌĞò
+//è¶…æ—¶æ€æ­»ç¨‹åº
 static void time_limit_kill(int sigId)
 {
     if (child_pid > 0)
@@ -53,7 +53,7 @@ static void time_limit_kill(int sigId)
     alarm(0);
 }
 
-//RunnerÆğÊ¼º¯Êı
+//Runnerèµ·å§‹å‡½æ•°
 void *Run(const void *params)
 {
     assert(params == NULL);
@@ -76,11 +76,11 @@ void *Run(const void *params)
     return NULL;
 }
 
-//×Ó½ø³Ì³õÊ¼»¯º¯Êı
+//å­è¿›ç¨‹åˆå§‹åŒ–å‡½æ•°
 void *ChildInit(const void *params)
 {
     assert(params == NULL);
-    //ÉèÖÃ×ÊÔ´ÏŞÖÆ
+    //è®¾ç½®èµ„æºé™åˆ¶
     setProgressLimit(RLIMIT_CPU, (resouceConfig.time + 1000) / 1000);
     setProgressLimit(RLIMIT_AS, resouceConfig.memory + 10 * MB_TO_BYTES);
     setProgressLimit(RLIMIT_NPROC, 10);
@@ -88,7 +88,7 @@ void *ChildInit(const void *params)
     setProgressLimit(RLIMIT_CORE, 0);
     setProgressLimit(RLIMIT_NOFILE, 20);
 
-    //ÖØ¶¨ÏòIO
+    //é‡å®šå‘IO
     int sizeInFileSize = strlen(fileInfo.path) + strlen(fileInfo.sysInputFileName) + 10;
     char *infileName = (char *)malloc(sizeInFileSize);
     int sizeOutFileSize = strlen(fileInfo.path) + strlen(fileInfo.usrOutputFileName) + 10;
@@ -96,7 +96,7 @@ void *ChildInit(const void *params)
     snprintf(infileName, sizeInFileSize, "%s/%s", fileInfo.path, fileInfo.sysInputFileName);
     snprintf(outfileName, sizeOutFileSize, "%s/%s", fileInfo.path, fileInfo.usrOutputFileName);
     int read_fd = open(infileName, O_RDONLY);
-    int filePerms = S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH; //´´½¨µÄÎÄ¼şÈ¨ÏŞ
+    int filePerms = S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH; //åˆ›å»ºçš„æ–‡ä»¶æƒé™
     int openFlags = O_WRONLY | O_CREAT | O_TRUNC;
     int write_fd = open(outfileName, openFlags, filePerms);
     //int erro_fd = open("/dev/null",O_WRONLY);
@@ -109,24 +109,24 @@ void *ChildInit(const void *params)
     free(infileName);
     free(outfileName);
 
-    // ĞŞ¸ÄuidºÍgid
+    // ä¿®æ”¹uidå’Œgid
     setgid(65529);
     setuid(65529);
     clog_info(CLOG(UNIQ_LOG_ID), "uid:%d,gid:%d\n", getuid(), getgid());
 
-    //°²×°system_call filter
+    //å®‰è£…system_call filter
     install_seccomp_filter();
     return NULL;
 }
 
-//×Ó½ø³ÌÔËĞĞº¯Êı
+//å­è¿›ç¨‹è¿è¡Œå‡½æ•°
 void *ChildRun(const void *params)
 {
     assert(params == NULL);
-    //»ñÈ¡ÃüÁîÖ´ĞĞ²ÎÊı
+    //è·å–å‘½ä»¤æ‰§è¡Œå‚æ•°
     char *tmp = ReplaceFlag(configNode.runArgs, "$SRC", fileInfo.sourceFileName);
     char *argvStr = ReplaceFlag(tmp, "$EXE", fileInfo.exeFileName);
-    //»ñÈ¡³ÌĞòÂ·¾¶
+    //è·å–ç¨‹åºè·¯å¾„
     int len = strlen(argvStr);
     char *path = (char *)malloc(len);
     for (int i = 0; i <= len; ++i)
@@ -139,7 +139,7 @@ void *ChildRun(const void *params)
         path[i] = argvStr[i];
     }
 
-    //»ñÈ¡ char *argv[]
+    //è·å– char *argv[]
     #define MAX_ARGS_CNT 10
     #define MAX_ARGS_LEN 100
     char *argv[MAX_ARGS_CNT]; //to be modified 
@@ -173,21 +173,21 @@ void *ChildRun(const void *params)
     return NULL;
 }
 
-//¸¸½ø³Ì¼àÌıº¯Êı
+//çˆ¶è¿›ç¨‹ç›‘å¬å‡½æ•°
 void *ParMonitor(const void *params)
 {
     assert(params == NULL);
 
     int fpid = child_pid;
-    signal(SIGALRM, time_limit_kill); //×¢²á³¬Ê±É±ËÀ½ø³ÌÊÂ¼ş
+    signal(SIGALRM, time_limit_kill); //æ³¨å†Œè¶…æ—¶æ€æ­»è¿›ç¨‹äº‹ä»¶
     int runKillTime = (resouceConfig.time + 2000) / 1000;
     alarm(runKillTime);
 
-    //»ñÈ¡×Ó½ø³Ì×ÊÔ´ÏûºÄÇé¿ö
+    //è·å–å­è¿›ç¨‹èµ„æºæ¶ˆè€—æƒ…å†µ
     int childStatus = -1;
     struct rusage rusage;
     int retCode = wait4(fpid, &childStatus, WUNTRACED, &rusage);
-    long childMemUse = (long)rusage.ru_minflt * (sysconf(_SC_PAGE_SIZE) / KB_TO_BYTES); //È±Ò³ÖĞ¶ÏÊıÁ¿
+    long childMemUse = (long)rusage.ru_minflt * (sysconf(_SC_PAGE_SIZE) / KB_TO_BYTES); //ç¼ºé¡µä¸­æ–­æ•°é‡
     clog_info(CLOG(UNIQ_LOG_ID), "child pid is %d,retCode is %d,WIFEXITED %d,WEXITSTATUS %d,WIFSINALED:%d,WTERMSIG:%d",
               fpid, retCode, WIFEXITED(childStatus), WEXITSTATUS(childStatus),
               WIFSIGNALED(childStatus), WTERMSIG(childStatus));
@@ -199,7 +199,7 @@ void *ParMonitor(const void *params)
     return args;
 }
 
-//ÔËĞĞ½áÊøº¯ÊıOnParAfterRun
+//è¿è¡Œç»“æŸå‡½æ•°OnParAfterRun
 void *ParAfterRun(const void *params)
 {
     assert(params != NULL);

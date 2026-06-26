@@ -49,18 +49,18 @@ void *ProgramStart(const void *param)
     return NULL;
 }
 
-//³õÊ¼»¯×ÊÔ´ÅäÖÃº¯Êı
+//åˆå§‹åŒ–èµ„æºé…ç½®å‡½æ•°
 // usage: ./runner_FSM.out laguange sourceFile time memory disk
 //                   exeFile sysInputFile sysOutputFile usrOutputFile resultJsonFile
 void InitResource(int argc, char *args[])
 {
 
-    init_log(UNIQ_LOG_ID, CLOG_INFO); //³õÊ¼»¯ÈÕÖ¾ĞÅÏ¢
+    init_log(UNIQ_LOG_ID, CLOG_INFO); //åˆå§‹åŒ–æ—¥å¿—ä¿¡æ¯
 
-    FSMRegister(&fsm, transferTable); //×¢²á×ªÒÆ±í
-    fsm.curState = OnBootstrap;    //³õÊ¼»¯µ±Ç°×´Ì¬
+    FSMRegister(&fsm, transferTable); //æ³¨å†Œè½¬ç§»è¡¨
+    fsm.curState = OnBootstrap;    //åˆå§‹åŒ–å½“å‰çŠ¶æ€
 
-//´Óargs»ñÈ¡±äÁ¿
+//ä»argsè·å–å˜é‡
 #ifndef DEBUG
     if (argc != 11 && argc != 12)
     {
@@ -150,7 +150,7 @@ void BootStrapLogic(const void *params)
 int main(int argc, char *args[])
 {
     InitResource(argc, args);
-    //Æô¶¯³ÌĞò
+    //å¯åŠ¨ç¨‹åº
     BootStrapLogic(NULL);
     return 0;
 }

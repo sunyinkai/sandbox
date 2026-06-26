@@ -24,7 +24,7 @@
 #define TRUE 1
 extern int UNIQ_LOG_ID;
 extern int errno;
-//ºöÂÔÐÐÄ©¿Õ¸ñ
+//å¿½ç•¥è¡Œæœ«ç©ºæ ¼
 static void stripSpace(char *s, int len)
 {
     for (int i = len - 1; i != 0; --i)
@@ -38,7 +38,7 @@ static void stripSpace(char *s, int len)
 
 int compare(const char *source, const char *target)
 {
-    //´ò¿ª´ý±È¶ÔÎÄ¼þfile_0,ÒÔ¼°±ê×¼Êä³öfile_2
+    //æ‰“å¼€å¾…æ¯”å¯¹æ–‡ä»¶file_0,ä»¥åŠæ ‡å‡†è¾“å‡ºfile_2
     FILE *fp0 = fopen(source, "r");
     FILE *fp2 = fopen(target, "r");
     if (fp0 == NULL || fp2 == NULL)
@@ -50,7 +50,7 @@ int compare(const char *source, const char *target)
     char isSame = TRUE;
     while (!feof(fp2))
     {
-        fgets(line0, MAX_ONE_LINE_SIZE, fp2); //fgets»á¶ÁÈë»»ÐÐ
+        fgets(line0, MAX_ONE_LINE_SIZE, fp2); //fgetsä¼šè¯»å…¥æ¢è¡Œ
         if (feof(fp0))
         {
             isSame = FALSE;
@@ -64,7 +64,7 @@ int compare(const char *source, const char *target)
             BuildSysErrorExitArgs(&args, "one line size too large");
             FSMEventHandler(&fsm, CondProgramNeedToExit, &args);
         }
-        stripSpace(line0, len0); //È¥µô¿Õ¸ñÒÔ¼°»»ÐÐ
+        stripSpace(line0, len0); //åŽ»æŽ‰ç©ºæ ¼ä»¥åŠæ¢è¡Œ
         stripSpace(line2, len2);
         if (strcmp(line0, line2) != 0)
         {
@@ -103,7 +103,7 @@ int SpecialJudger(const char *sysInput, const char *usrOutput)
     {
         struct rlimit limit;
         limit.rlim_cur = limit.rlim_max = 0;
-        setrlimit(RLIMIT_FSIZE, &limit); //½ûÖ¹Éú³É´ÅÅÌÎÄ¼þ
+        setrlimit(RLIMIT_FSIZE, &limit); //ç¦æ­¢ç”Ÿæˆç£ç›˜æ–‡ä»¶
         char *const path = fileInfo.specialJudgeExe;
         char *const argv[] = {path, fileInfo.sysOutputFileName, fileInfo.usrOutputFileName, NULL};
         execve(path, argv, NULL);
@@ -115,7 +115,7 @@ int SpecialJudger(const char *sysInput, const char *usrOutput)
         signal(SIGALRM, timeout_kill);
         int status;
         wait(&status);
-        if (WIFEXITED(status) != 0) //Õý³£ÍË³ö
+        if (WIFEXITED(status) != 0) //æ­£å¸¸é€€å‡º
         {
             if (WEXITSTATUS(status) == EXEC_ERROR_EXIT_CODE)
             {
@@ -156,7 +156,7 @@ void* CheckerCompare(const void *params)
         retCode = compare(fileInfo.usrOutputFileName, fileInfo.sysOutputFileName);
     }
 
-    //¸ù¾ÝcomparerµÄ½á¹¹£¬ÐÞ¸ÄjudgeStatusºÍresultString
+    //æ ¹æ®comparerçš„ç»“æž„ï¼Œä¿®æ”¹judgeStatuså’ŒresultString
     if (retCode != SAME)
     {
         args->judgeStatus = EXIT_JUDGE_WA;

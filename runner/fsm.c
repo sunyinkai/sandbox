@@ -8,7 +8,7 @@ struct FSMEdge transferTable[] = {
     {OnCompiler,CondCompileFinish,OnRunner,RunnerLogic,},
     {OnRunner,CondRunnerIsChild,OnExecutor,ExecutorLogic,},
     {OnRunner,CondResultNeedCompare,OnChecker,CheckerLoigc,},
-    //ËùÓĞ×´Ì¬¶¼¿ÉÒÔÖ±½Ó×ªÒÆµ½ÍË³ö×´Ì¬
+    //æ‰€æœ‰çŠ¶æ€éƒ½å¯ä»¥ç›´æ¥è½¬ç§»åˆ°é€€å‡ºçŠ¶æ€
     {OnBootstrap,CondProgramNeedToExit,OnExit,ExitLogic,},
     {OnCompiler,CondProgramNeedToExit,OnExit,ExitLogic,},
     {OnRunner,CondProgramNeedToExit,OnExit,ExitLogic,},
@@ -16,7 +16,7 @@ struct FSMEdge transferTable[] = {
     {OnChecker,CondProgramNeedToExit,OnExit,ExitLogic,},
 };
 
-//×¢²á×´Ì¬×ªÒÆ±í
+//æ³¨å†ŒçŠ¶æ€è½¬ç§»è¡¨
 void FSMRegister(struct FSM *pFSM, struct FSMEdge *pTable)
 {
     pFSM->pFSMTable = pTable;
@@ -24,13 +24,13 @@ void FSMRegister(struct FSM *pFSM, struct FSMEdge *pTable)
     pFSM->size = sizeof(transferTable) / sizeof(struct FSMEdge);
 }
 
-//×´Ì¬Ç¨ÒÆ
+//çŠ¶æ€è¿ç§»
 void FSMTransfer(struct FSM *pFSM, enum RunnerState state)
 {
     pFSM->curState = state;
 }
 
-//ÊÂ¼ş´¦Àí
+//äº‹ä»¶å¤„ç†
 void FSMEventHandler(struct FSM *pFSM, enum Event event, void *params)
 {
     struct FSMEdge *pActTable = pFSM->pFSMTable;
@@ -48,7 +48,7 @@ void FSMEventHandler(struct FSM *pFSM, enum Event event, void *params)
         }
     }
     assert(isFind);
-    //×¢ÒâÓëÇĞ»»×´Ì¬µÄË³Ğò
+    //æ³¨æ„ä¸åˆ‡æ¢çŠ¶æ€çš„é¡ºåº
     FSMTransfer(pFSM, nextState);
     if (func)
     {

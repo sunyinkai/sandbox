@@ -57,9 +57,9 @@ int LoadConfig(struct ConfigNode *configNode, char *targetLanguage)
 
     for (int i = 0; i < arraySize; ++i)
     {
-        item = cJSON_GetArrayItem(jsList, i); //»ñÈ¡Êı×éÀïÃ¿¸öitem
+        item = cJSON_GetArrayItem(jsList, i); //è·å–æ•°ç»„é‡Œæ¯ä¸ªitem
         assert(item != NULL);
-        char *itemJson = cJSON_PrintUnformatted(item); //»ñµÃitem×Ö·û´®
+        char *itemJson = cJSON_PrintUnformatted(item); //è·å¾—itemå­—ç¬¦ä¸²
 
         cJSON *it = cJSON_Parse(itemJson);
         assert(it != NULL);
@@ -92,8 +92,8 @@ int LoadConfig(struct ConfigNode *configNode, char *targetLanguage)
 }
 
 /*
-½«originStrÖĞflag×Ö·û´®Ìæ»»Îªdst×Ö·û´®
-³É¹¦·µ»Ø1,Ê§°Ü·µ»Ø0
+å°†originSträ¸­flagå­—ç¬¦ä¸²æ›¿æ¢ä¸ºdstå­—ç¬¦ä¸²
+æˆåŠŸè¿”å›1,å¤±è´¥è¿”å›0
 */
 char *ReplaceFlag(const char *originStr, char *flag, char *dst)
 {
@@ -106,7 +106,7 @@ char *ReplaceFlag(const char *originStr, char *flag, char *dst)
     for (int i = 0; i < lenStr;)
     {
         if (now + lenDst > mallocSize)
-        { //ÖØĞÂ·ÖÅäÄÚ´æ
+        { //é‡æ–°åˆ†é…å†…å­˜
             mallocSize *= 2;
             void *newStr = realloc(resultStr, mallocSize);
             if (newStr == NULL)
@@ -127,13 +127,13 @@ char *ReplaceFlag(const char *originStr, char *flag, char *dst)
                 break;
         }
 
-        if (j == lenFlag) //Èç¹ûÆ¥Åä³É¹¦
+        if (j == lenFlag) //å¦‚æœåŒ¹é…æˆåŠŸ
         {
             for (int k = 0; k < lenDst; ++k)
                 resultStr[now++] = dst[k];
             i += lenFlag;
         }
-        else //·ñÔò
+        else //å¦åˆ™
         {
             resultStr[now++] = originStr[i];
             i++;

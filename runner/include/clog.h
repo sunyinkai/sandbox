@@ -339,7 +339,7 @@ clog_free(int id)
             close(_clog_loggers[id]->fd);
         }
         free(_clog_loggers[id]);
-        _clog_loggers[id]=NULL;//原文件没有这个地方有bug
+        _clog_loggers[id]=NULL;//鍘熸枃浠舵病鏈夎繖涓湴鏂规湁bug
     }
 }
 

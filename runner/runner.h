@@ -3,15 +3,15 @@
 #include <sys/resource.h>
 struct ArgsParAfterRun
 {
-    int childExitStatus;  //×Ó½ø³ÌÍË³ö×´Ì¬
-    long childMemUsage;     //×î´óÄÚ´æÊ¹ÓÃÁ¿
-    struct rusage rusage; //×Ó½ø³Ì×ÊÔ´Ê¹ÓÃÇé¿ö
+    int childExitStatus;  //å­è¿›ç¨‹é€€å‡ºçŠ¶æ€
+    long childMemUsage;     //æœ€å¤§å†…å­˜ä½¿ç”¨é‡
+    struct rusage rusage; //å­è¿›ç¨‹èµ„æºä½¿ç”¨æƒ…å†µ
 };
 
 static int setProgressLimit(int resource, int val);
 static void time_limit_kill(int sigId);
 
-//runner×´Ì¬»ú
+//runnerçŠ¶æ€æœº
 extern void *ChildInit(const void *params);
 extern void *ChildRun(const void *params);
 extern void *ParMonitor(const void *params);

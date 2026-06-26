@@ -15,13 +15,13 @@
 #include "contants.h"
 
 extern int UNIQ_LOG_ID;
-//ÊÇ·ñĞèÒª±àÒë
+//æ˜¯å¦éœ€è¦ç¼–è¯‘
 int needCompile(const char *s)
 {
     return configNode.needCompile;
 }
 
-//±àÒë³ÌĞò
+//ç¼–è¯‘ç¨‹åº
 static int compilePid;
 static void timeout_kill(int sigId)
 {
@@ -35,16 +35,16 @@ static void timeout_kill(int sigId)
 void* Compile(const void *params)
 {
     assert(params==NULL);
-    //Èç¹û²»ĞèÒª±àÒë
+    //å¦‚æœä¸éœ€è¦ç¼–è¯‘
     extern struct ResourceConfig resouceConfig;
     compilePid = fork();
     if (compilePid < 0)
     {
         clog_error(CLOG(UNIQ_LOG_ID), "fork error");
     }
-    else if (compilePid == 0) //×Ó½ø³Ì
+    else if (compilePid == 0) //å­è¿›ç¨‹
     {
-        //setrlimit,ÏŞÖÆ´ÅÅÌ´óĞ¡
+        //setrlimit,é™åˆ¶ç£ç›˜å¤§å°
         struct rlimit limit;
         limit.rlim_cur = limit.rlim_max = COMPILE_RLIMIT_FSIZE;
         setrlimit(RLIMIT_FSIZE, &limit);
@@ -62,9 +62,9 @@ void* Compile(const void *params)
             exit(EXEC_ERROR_EXIT_CODE);
         }
     }
-    else //¸¸½ø³Ì
+    else //çˆ¶è¿›ç¨‹
     {
-        signal(SIGALRM, timeout_kill); //ÉèÖÃ±àÒë³¬Ê±Ê±¼ä
+        signal(SIGALRM, timeout_kill); //è®¾ç½®ç¼–è¯‘è¶…æ—¶æ—¶é—´
         alarm(COMPILE_TIME_OUT);
         int status;
         int retCode = wait(&status);
