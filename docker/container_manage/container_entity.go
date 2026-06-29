@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/docker/docker/api/types"
+	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/client"
 	"github.com/docker/docker/pkg/stdcopy"
 	"io"
@@ -14,7 +15,6 @@ import (
 	"sandbox/docker/json_def"
 	"sandbox/docker/utils"
 	"strings"
-	"time"
 )
 
 const (
@@ -48,8 +48,8 @@ func (ce *ContainerEntity) StartContainerEntity(ctx context.Context) {
 
 //停止容器
 func (ce *ContainerEntity) StopContainer(ctx context.Context) {
-	timeout := time.Second * 0 //经过timeout发送kill信号
-	if err := cli.ContainerStop(ctx, ce.contId, &timeout); err != nil {
+	timeout := 0 //经过timeout发送kill信号
+	if err := cli.ContainerStop(ctx, ce.contId, container.StopOptions{Timeout: &timeout}); err != nil {
 		panic(err.Error())
 	}
 }
@@ -69,7 +69,7 @@ func (ce *ContainerEntity) RunCmdInContainer(ctx context.Context, cmd string) er
 	}
 	exeId, err := cli.ContainerExecCreate(ctx, ce.contId, exeOpt)
 	if err != nil {
-		log.Printf(err.Error())
+		log.Print(err.Error())
 		return err
 	}
 	log.Printf("exe id is %s", exeId)

@@ -54,7 +54,7 @@ func (cp *ContainerPool) CreateContainerEntity(ctx context.Context, image string
 	//host.config
 	availableCap := []string{"CAP_SETUID", "CAP_SETGID", "CAP_CHOWN"} //限制root能力
 	hostConfig := &container.HostConfig{
-		Capabilities: availableCap,
+		CapAdd: availableCap,
 		Resources: container.Resources{
 			Memory:     256 * 1024 * 1024, //256M
 			MemorySwap: 256 * 1024 * 1024, //0M
@@ -65,7 +65,7 @@ func (cp *ContainerPool) CreateContainerEntity(ctx context.Context, image string
 		ctx,
 		containerConfig,
 		hostConfig,
-		nil, "")
+		nil, nil, "")
 	if err != nil {
 		panic(err)
 	}
