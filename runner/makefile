@@ -9,7 +9,7 @@ compiler.o:compiler.c compiler.h
 	gcc -g -c compiler.c  -o compiler.o
 
 checker.o: checker.c  checker.h 
-	gcc -g -Wno-format-security -c checker.c  -o checker.o
+	gcc -g -c checker.c  -o checker.o
 
 json.o :include/cJSON.c include/cJSON.h
 	gcc -g -c include/cJSON.c -o json.o

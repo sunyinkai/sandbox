@@ -209,7 +209,7 @@ void* DumpAndExit(const void *params)
         clog_error(CLOG(UNIQ_LOG_ID), "fopen error,reason is %s", strerror(errno));
         exit(0);
     }
-    fprintf(fp, formatedJson);
+    fprintf(fp, "%s", formatedJson);
     fclose(fp);
 
     cJSON_Delete(root);

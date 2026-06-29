@@ -128,7 +128,7 @@ void *ChildRun(const void *params)
     char *argvStr = ReplaceFlag(tmp, "$EXE", fileInfo.exeFileName);
     //获取程序路径
     int len = strlen(argvStr);
-    char *path = (char *)malloc(len);
+    char *path = (char *)malloc(len + 1);
     for (int i = 0; i <= len; ++i)
     {
         if (isspace(argvStr[i]))
@@ -143,24 +143,26 @@ void *ChildRun(const void *params)
     #define MAX_ARGS_CNT 10
     #define MAX_ARGS_LEN 100
     char *argv[MAX_ARGS_CNT]; //to be modified 
-    char arg[MAX_ARGS_LEN],id=0;
+    char arg[MAX_ARGS_LEN];
+    int id=0;
     int top=0;
-    for (int i = 0; i <= len; ++i)
+    for (int i = 0; i <= len && top < MAX_ARGS_CNT - 1; ++i)
     {
         if(isspace(argvStr[i]))
         {
-            arg[id++]='\0';
+            arg[id]='\0';
             argv[top]=(char*)malloc(MAX_ARGS_LEN*sizeof(char));
             strcpy(argv[top],arg);
             id=0;
             top++;
             continue;
         }
-        arg[id++]=argvStr[i];
+        if (id < MAX_ARGS_LEN - 1)
+            arg[id++]=argvStr[i];
     }
+    arg[id]='\0';
     argv[top]=(char*)malloc(MAX_ARGS_LEN*sizeof(char));
     strcpy(argv[top],arg);
-    id=0;
     top++;
     argv[top]=NULL;
 

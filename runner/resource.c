@@ -18,7 +18,7 @@ static struct DataItem *GetSyscallItems(cJSON *syscallItems)
     {
         item = cJSON_GetArrayItem(syscallItems, i);
         assert(item != NULL);
-        struct DataItem *newDataItem = (struct DataItem *)malloc(sizeof(struct DataItem *));
+        struct DataItem *newDataItem = malloc(sizeof(*newDataItem));
         newDataItem->data = item->valueint;
         newDataItem->next = NULL;
         if (now == NULL)
