@@ -1,0 +1,12 @@
+# Build artifacts
+*.o
+*.out
+runner/runner_FSM_docker.out
+
+# Logs
+*.log
+runner/log.txt
+
+# Go binaries
+docker/docker
+docker/test/test
