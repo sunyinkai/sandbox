@@ -2,7 +2,6 @@ package container_manage
 
 import (
 	"context"
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/filters"
 	"log"
@@ -74,14 +73,14 @@ func (cp *ContainerPool) CreateContainerEntity(ctx context.Context, image string
 
 //删除容器
 func (cp *ContainerPool) RmContainerEntity(ctx context.Context, contId string) {
-	if err := cli.ContainerRemove(ctx, contId, types.ContainerRemoveOptions{}); err != nil {
+	if err := cli.ContainerRemove(ctx, contId, container.RemoveOptions{}); err != nil {
 		panic(err)
 	}
 }
 
 //检查容器状态
 func (cp *ContainerPool) CheckContainerState(ctx context.Context, contId string) (string, error) {
-	opts := types.ContainerListOptions{All: true}
+	opts := container.ListOptions{All: true}
 	opts.Filters = filters.NewArgs()
 	opts.Filters.Add("id", contId)
 	contList, err := cli.ContainerList(ctx, opts)

@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/client"
 	"github.com/docker/docker/pkg/stdcopy"
@@ -25,7 +24,7 @@ const (
 var cli *client.Client
 
 func init() {
-	cli, _ = client.NewClientWithOpts(client.WithVersion("1.40"))
+	cli, _ = client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
 }
 
 type ContainerEntity struct {
@@ -41,7 +40,7 @@ func (ce *ContainerEntity) Reset() {
 
 //启动容器
 func (ce *ContainerEntity) StartContainerEntity(ctx context.Context) {
-	if err := cli.ContainerStart(ctx, ce.contId, types.ContainerStartOptions{}); err != nil {
+	if err := cli.ContainerStart(ctx, ce.contId, container.StartOptions{}); err != nil {
 		panic(err.Error())
 	}
 }
@@ -60,7 +59,7 @@ func (ce *ContainerEntity) RunCmdInContainer(ctx context.Context, cmd string) er
 	var exec = []string{"bash", "-c"}
 	exec = append(exec, cmd)
 
-	exeOpt := types.ExecConfig{
+	exeOpt := container.ExecOptions{
 		AttachStdout: true,
 		AttachStderr: true,
 		AttachStdin:  true,
@@ -73,12 +72,12 @@ func (ce *ContainerEntity) RunCmdInContainer(ctx context.Context, cmd string) er
 		return err
 	}
 	log.Printf("exe id is %s", exeId)
-	resp, er := cli.ContainerExecAttach(ctx, exeId.ID, types.ExecStartCheck{})
+	resp, er := cli.ContainerExecAttach(ctx, exeId.ID, container.ExecAttachOptions{})
 	if er != nil {
 		log.Println(er.Error())
 		return er
 	}
-	err = cli.ContainerExecStart(ctx, exeId.ID, types.ExecStartCheck{})
+	err = cli.ContainerExecStart(ctx, exeId.ID, container.ExecStartOptions{})
 	if err != nil {
 		log.Printf("exec error,err is %s", err.Error())
 		return err
@@ -96,7 +95,7 @@ func (ce *ContainerEntity) CopyFileToContainer(ctx context.Context, srcFile stri
 	defer os.Remove(targetFile)
 	_ = utils.TarFile(srcFile, targetFile)
 	content, _ = os.Open(targetFile)
-	err := cli.CopyToContainer(ctx, ce.contId, dstPath, content, types.CopyToContainerOptions{AllowOverwriteDirWithFile: true})
+	err := cli.CopyToContainer(ctx, ce.contId, dstPath, content, container.CopyToContainerOptions{AllowOverwriteDirWithFile: true})
 	if err != nil {
 		log.Println(err.Error())
 		return err

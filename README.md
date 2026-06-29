@@ -24,11 +24,10 @@ sudo apt-get install -y gcc make libseccomp-dev golang-go redis-server
 ```
 
 ### Go modules
-The Go code is now module-based (`module sandbox`). Dependencies are pinned for
-the legacy Docker API v1.40 client:
-- `github.com/docker/docker v24.0.7+incompatible`
+The Go code is now module-based (`module sandbox`). The client negotiates the
+Docker API version automatically (daemon must support API >= 1.44):
+- `github.com/docker/docker v27.5.1+incompatible`
 - `github.com/go-redis/redis v6.15.9+incompatible`
-- `github.com/docker/distribution v2.8.2+incompatible`, `github.com/docker/go-connections v0.4.0`
 
 ```bash
 go mod download        # fetch deps (go.mod / go.sum)
